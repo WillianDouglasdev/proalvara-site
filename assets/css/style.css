@@ -458,6 +458,7 @@ button { font: inherit; cursor: pointer; }
 .quote blockquote { margin: 18px 0 26px; font-size: 1.02rem; line-height: 1.65; flex: 1; }
 .quote figcaption { display: flex; align-items: center; gap: 14px; padding-top: 20px; border-top: 1px solid var(--line); }
 .quote figcaption small { display: block; color: var(--muted); font-size: .85rem; }
+.note { margin-top: 10px; font-size: .8rem; color: var(--muted); }
 .ini { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--navy); color: #fff; font-weight: 700; font-size: .9rem; }
 
 /* =========================================================
