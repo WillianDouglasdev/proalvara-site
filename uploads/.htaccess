@@ -1,0 +1,5 @@
+# Imagens enviadas pelo painel: só imagens podem ser abertas, nunca scripts
+Options -Indexes -ExecCGI
+<FilesMatch "\.(php\d?|phtml|phar|pl|py|cgi|sh|html?|svg)$">
+  Require all denied
+</FilesMatch>

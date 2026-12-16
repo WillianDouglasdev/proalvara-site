@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "sh tools/build-demo.sh",
+  "outputDirectory": "demo-dist",
+  "rewrites": [
+    { "source": "/blog/:slug", "destination": "/blog/artigo.html" }
+  ]
+}

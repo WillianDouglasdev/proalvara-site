@@ -2,3 +2,13 @@ node_modules/
 .DS_Store
 .env
 dist/
+
+# Blog: banco de dados e imagens enviadas ficam só no servidor
+data/*
+!data/.htaccess
+uploads/blog/*
+
+!uploads/blog/.gitkeep
+
+# Demonstração estática gerada para a Vercel
+demo-dist/
