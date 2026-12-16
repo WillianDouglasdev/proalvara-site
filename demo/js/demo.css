@@ -1,0 +1,19 @@
+/* Selo da demonstração */
+.demo-pill {
+  position: fixed; left: 22px; bottom: 22px; z-index: 65; display: flex; align-items: center; gap: 14px; max-width: min(560px, calc(100% - 120px));
+  padding: 12px 14px 12px 20px; border-radius: 20px; background: rgba(14,20,40,.94); color: #fff; box-shadow: var(--shadow);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(216,144,96,.35); font-size: .86rem; line-height: 1.4;
+}
+.demo-pill strong { color: var(--copper-300); font-family: var(--serif); font-style: italic; font-size: 1.15rem; white-space: nowrap; }
+.demo-pill span { color: rgba(255,255,255,.75); }
+.demo-pill .btn { white-space: nowrap; flex-shrink: 0; }
+.demo-pill button { background: none; border: 0; color: rgba(255,255,255,.5); font-size: 1.4rem; line-height: 1; padding: 0 4px; }
+.demo-pill button:hover { color: #fff; }
+@media (max-width: 760px) {
+  .demo-pill { left: 12px; right: 84px; bottom: 14px; max-width: none; flex-wrap: wrap; gap: 8px 12px; padding: 12px 14px; }
+  .demo-pill span { display: none; }
+  .demo-pill .btn { padding: 9px 14px; font-size: .82rem; }
+}
+.adm-demo-note { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px 18px; margin-bottom: 24px; border-radius: 14px; background: #fdf3e1; border: 1px solid #f0cf8f; color: #7a5212; font-size: .88rem; }
+.adm-demo-note strong { color: #5c3d0c; }
+.adm-demo-note button { margin-left: auto; background: none; border: 0; color: var(--copper); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }

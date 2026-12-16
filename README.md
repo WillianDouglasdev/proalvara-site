@@ -37,3 +37,11 @@ O `router.php` só imita o `.htaccess` para testes locais.
 - [ ] Confirmar o domínio (hoje `www.proalvara.com.br` está como provisório em `config.php`, `index.php` e `robots.txt`)
 - [ ] Confirmar nome da responsável técnica e região de atendimento
 - [ ] Usar o logo em SVG/alta resolução, se existir
+
+## Demonstração na Vercel (sem servidor)
+Para mostrar o blog antes de subir na Hostinger, existe uma versão de demonstração estática em `demo/`.
+Ela usa o mesmo visual e as mesmas telas, mas o painel salva tudo **só no navegador de quem está testando** (localStorage). Nada vai para um servidor.
+
+- A Vercel monta a demonstração sozinha pelo `vercel.json` (roda `tools/build-demo.sh` e publica a pasta `demo-dist/`).
+- O painel da demonstração fica em `/admin` e aceita qualquer e-mail e senha.
+- Na Hostinger, as pastas `demo/`, `demo-dist/` e o `vercel.json` ficam bloqueados pelo `.htaccess` (pode até não enviar).

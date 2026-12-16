@@ -12,8 +12,9 @@ DirectoryIndex index.php index.html
   # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
   # Pastas e arquivos internos não podem ser abertos pelo navegador
-  RewriteRule ^(inc|data|tools)(/|$) - [F,L]
+  RewriteRule ^(inc|data|tools|demo|demo-dist)(/|$) - [F,L]
   RewriteRule ^(config|router)\.php$ - [F,L]
+  RewriteRule ^vercel\.json$ - [F,L]
   RewriteRule ^admin/_layout\.php$ - [F,L]
 
   # Endereços amigáveis
