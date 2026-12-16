@@ -69,7 +69,9 @@
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
     links.forEach(function (l) {
-      var s = document.querySelector(l.getAttribute("href"));
+      var href = l.getAttribute("href");
+      if (href.charAt(0) !== "#") return; // links para outras páginas (ex.: Blog)
+      var s = document.querySelector(href);
       if (s) spy.observe(s);
     });
   }
@@ -132,6 +134,15 @@
     setTimeout(function () { wa.classList.add("show-tip"); }, 4000);
     setTimeout(function () { wa.classList.remove("show-tip"); }, 9000);
   }
+
+  /* Blog: botão "copiar link" do artigo */
+  document.querySelectorAll(".js-copy").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var done = function () { b.classList.add("is-copied"); setTimeout(function () { b.classList.remove("is-copied"); }, 2000); };
+      if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.url).then(done);
+      else { window.prompt("Copie o link:", b.dataset.url); }
+    });
+  });
 
   var ano = document.getElementById("ano");
   if (ano) ano.textContent = new Date().getFullYear();

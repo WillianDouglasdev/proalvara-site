@@ -1,0 +1,41 @@
+# Pró Alvará — regras para a hospedagem (Hostinger / Apache / LiteSpeed)
+Options -Indexes
+DirectoryIndex index.php index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Se o site ficar numa subpasta, troque "/" pela subpasta (ex.: /site/)
+  RewriteBase /
+
+  # Sempre com HTTPS (a Hostinger dá o certificado SSL grátis). Descomente depois de ativar o SSL:
+  # RewriteCond %{HTTPS} off
+  # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Pastas e arquivos internos não podem ser abertos pelo navegador
+  RewriteRule ^(inc|data|tools)(/|$) - [F,L]
+  RewriteRule ^(config|router)\.php$ - [F,L]
+  RewriteRule ^admin/_layout\.php$ - [F,L]
+
+  # Endereços amigáveis
+  RewriteRule ^index\.html$ / [R=301,L]
+  RewriteRule ^sitemap\.xml$ sitemap.php [L]
+  RewriteRule ^blog/feed\.xml$ blog/feed.php [L]
+  RewriteRule ^blog/([a-z0-9-]+)/?$ blog/post.php?slug=$1 [L,QSA]
+</IfModule>
+
+ErrorDocument 404 /404.php
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Cache das imagens, CSS e JS
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType text/css "access plus 1 week"
+  ExpiresByType application/javascript "access plus 1 week"
+</IfModule>
